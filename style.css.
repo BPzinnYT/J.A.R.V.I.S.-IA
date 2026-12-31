@@ -1,0 +1,409 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #00cfff;
+  --cyan: #00f0ff;
+  --dark: #030811;
+  --panel: #071525;
+  --border: #087da8;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #0b2740 0%, #030811 55%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(3, 12, 25, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand h2 {
+  margin: 0;
+  letter-spacing: 3px;
+  color: var(--blue);
+}
+
+.brand h2 span {
+  color: white;
+}
+
+#status {
+  color: #00ffae;
+  font-size: 11px;
+  margin: 8px 0 0;
+}
+
+.system-label {
+  color: #55758b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 16px;
+}
+
+.system-panel,
+.chat-panel {
+  background: rgba(7, 21, 37, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 140, 255, 0.12);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* NÚCLEO HOLOGRÁFICO */
+
+.core {
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.orbit,
+.holo-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 175px;
+  height: 175px;
+  border: 1px dashed rgba(0, 240, 255, 0.75);
+  animation: rotate 12s linear infinite;
+}
+
+.orbit-two {
+  width: 205px;
+  height: 205px;
+  border: 1px solid rgba(0, 140, 255, 0.4);
+  border-left-color: transparent;
+  border-right-color: var(--cyan);
+  animation: rotate 16s linear infinite reverse;
+}
+
+.orbit-three {
+  width: 145px;
+  height: 145px;
+  border: 2px dotted rgba(0, 207, 255, 0.5);
+  animation: rotate 8s linear infinite;
+}
+
+.holo-ring {
+  border: 2px solid transparent;
+  border-top-color: var(--cyan);
+  border-bottom-color: var(--blue);
+}
+
+.ring-one {
+  width: 125px;
+  height: 125px;
+  animation: rotate 5s linear infinite;
+}
+
+.ring-two {
+  width: 105px;
+  height: 105px;
+  border-top-color: white;
+  border-bottom-color: #008cff;
+  animation: rotate 3s linear infinite reverse;
+}
+
+.ring-three {
+  width: 85px;
+  height: 85px;
+  border-left-color: var(--cyan);
+  border-right-color: var(--cyan);
+  animation: rotate 7s linear infinite;
+}
+
+.holo-center {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.3), rgba(0, 100, 255, 0.08), transparent);
+  box-shadow: 0 0 20px var(--cyan), 0 0 45px rgba(0, 140, 255, 0.5);
+  animation: pulse 2.5s ease-in-out infinite;
+  z-index: 2;
+}
+
+.energy-core {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 0%, #8dfaff 25%, #00cfff 60%, #006aff 100%);
+  box-shadow: 0 0 12px white, 0 0 25px var(--cyan), 0 0 40px #008cff;
+}
+
+.core-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--cyan);
+  z-index: 3;
+}
+
+.particle-one {
+  top: 35px;
+  left: 28%;
+}
+
+.particle-two {
+  bottom: 38px;
+  right: 25%;
+}
+
+.particle-three {
+  top: 50%;
+  left: 17%;
+}
+
+.particle-four {
+  top: 45%;
+  right: 17%;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 35px var(--cyan), 0 0 60px rgba(0, 140, 255, 0.7);
+  }
+}
+
+/* APRESENTAÇÃO */
+
+h1 {
+  color: var(--cyan);
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #8499ad;
+  text-align: center;
+  font-size: 13px;
+}
+
+.system-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.info-item {
+  color: #8ba9bd;
+  font-size: 9px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.info-dot {
+  width: 7px;
+  height: 7px;
+  background: #00ffae;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ffae;
+}
+
+/* TERMINAL DE COMUNICAÇÃO */
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #12354b;
+}
+
+.live {
+  color: #00ffae;
+}
+
+#chat {
+  height: 260px;
+  overflow-y: auto;
+  text-align: left;
+  padding: 10px 4px;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+#chat::-webkit-scrollbar {
+  width: 4px;
+}
+
+#chat::-webkit-scrollbar-thumb {
+  background: #087da8;
+  border-radius: 10px;
+}
+
+.message,
+.user,
+.bot {
+  display: block;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: #0b1c2d;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.user {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, #09263a, #0b3046);
+  text-align: right;
+  margin-left: 25px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.08);
+}
+
+.bot {
+  border-color: var(--border);
+  background: linear-gradient(135deg, #0b1c2d, #0a2235);
+  text-align: left;
+  margin-right: 25px;
+  box-shadow: 0 0 10px rgba(0, 140, 255, 0.08);
+}
+
+/* ÁREA DE DIGITAÇÃO */
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #12354b;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--blue);
+  background: #091522;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: #668094;
+}
+
+input:focus {
+  box-shadow: 0 0 12px rgba(0, 207, 255, 0.3);
+}
+
+button {
+  border: 1px solid var(--cyan);
+  background: #007ca8;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+button:active {
+  background: #00a9d6;
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+/* RODAPÉ */
+
+footer {
+  text-align: center;
+  color: #55758b;
+  padding: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+footer span {
+  display: block;
+  margin-top: 6px;
+  color: #087da8;
+}
+
+/* CELULARES */
+
+@media (max-width: 400px) {
+  .system-panel,
+  .chat-panel {
+    padding: 14px;
+  }
+
+  .system-label {
+    font-size: 8px;
+  }
+
+  .system-info {
+    gap: 10px;
+  }
+
+  .core {
+    height: 220px;
+  }
+
+  #chat {
+    height: 240px;
+  }
+
+  .user {
+    margin-left: 12px;
+  }
+
+  .bot {
+    margin-right: 12px;
+  }
+}
